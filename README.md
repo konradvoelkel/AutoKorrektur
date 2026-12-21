@@ -25,11 +25,12 @@ to share, in two taps. Android app, free software (AGPLv3).
 You walk through your neighbourhood and see places full of parked vehicles — places that would be
 nicer and more liveable without the mass of cars. Because that is so hard to picture, we need images
 of a possible future — and such images do change minds: in two survey studies with 3,129 people in
-the US, seeing AI-generated pictures of car-free streets raised support for a hypothetical
-sustainable-transport bill ([Dubey et al. 2024](https://doi.org/10.1038/s41893-024-01299-6)). This
-app helps you find the shots worth making: it produces a preview, right on the phone, of how the
-place could look without the cars. The best ones you share on Instagram or Signal, or hand to a
-professional who turns them into a high-quality visualisation.
+the US, seeing AI-generated before/after pictures of streets redesigned without car dominance raised
+support for a hypothetical sustainable-transport bill
+([Dubey et al. 2024](https://doi.org/10.1038/s41893-024-01299-6)). This app helps you find the shots
+worth making: it produces a preview, right on the phone, of how the place could look without the
+cars. The best ones you share on Instagram or Signal, or hand to a designer who turns them, with or
+without AI tools, into a high-resolution vision that changes more than the parked cars.
 
 Made for mobility activists, urban planners and anyone who wants to show how much room a street has
 once the metal is gone. The "magic eraser" features of Apple, Google and Samsung retouch any object
@@ -165,11 +166,14 @@ supervised by Konrad Völkel:
   YOLOv11-seg model-size trade-off on Mapillary Vistas, MI-GAN 512×512 for sub-5-second inpainting,
   and the mask scaling and shadow-downshift transformations the Android app started from.
 
-The case for such images comes from Dubey, Hardy, Griffiths and Bhui (2024): in two survey studies
-(N = 3,129), photorealistic AI re-imaginations of car-free US streets raised support for a
-sustainable-transport bill more than the plain description or cartoon illustrations did. They
-generated whole scenes with a cloud text-to-image model (DALL·E 2); AutoKorrektur removes the cars
-from your own photo, on the phone.
+The case for such images comes from Dubey, Hardy, Griffiths and Bhui (2024). In two survey studies
+(N = 3,129 recruited, the second pre-registered), participants saw US streets as they are next to an
+AI-inpainted version showing what a sustainable-transport bill proposed: more public transport,
+better sidewalks, dedicated bus and bike lanes (DALL·E 2 in the first study, Stable Diffusion in the
+second). These raised support for the hypothetical bill more than a text description or cartoon
+illustrations did. AutoKorrektur does only the first step of that, removing the cars from your own
+photo, so the study does not show the same effect for its previews. It is a reason to take a good
+candidate further, to a designer who can draw the whole vision.
 
 ```bibtex
 @bachelorthesis{schellscheidt2024autokorrektur,
