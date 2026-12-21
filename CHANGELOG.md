@@ -15,7 +15,7 @@ app's own internal numbering.
 
 ### Changed (2026-12-21)
 - ONNX Runtime 1.28.0 → 1.32.0. The library carries Microsoft's telemetry SDK since 1.29.0; its provider is removed from the manifest and `ORT_DISABLE_TELEMETRY` is set before it can start. The build holds every flavor to a ContentProvider allowlist, and `PrivacyStorageAuditTest` checks what a pipeline run leaves on disk.
-- Launcher icon: a before/after slider edge wiping the car away, with a monochrome layer for themed icons (Android 13+).
+- New icon: a before/after slider edge wiping the car away. In the launcher (with a monochrome layer for themed icons, Android 13+), on the website and in the store graphics.
 - Gradle 9.9.4 and small library updates.
 
 ### Added
