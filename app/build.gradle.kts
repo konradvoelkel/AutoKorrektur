@@ -206,7 +206,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.onnxruntime.android)
-    implementation(libs.tensorflow.lite)
+    implementation(libs.litert)
     implementation(libs.opencv)
     implementation(libs.okhttp)
     implementation(libs.androidx.work.runtime.ktx)
