@@ -322,12 +322,23 @@ val permissionAllowlist = mapOf(
     "full" to networkedPermissions,
 )
 
+// The same lock for ContentProviders: a provider is code a dependency gets to run at process start,
+// before anything of the app's own -- onnxruntime-android starts its telemetry SDK from one since
+// 1.29.0. The same two in every flavor.
+val providerAllowlist = setOf(
+    "androidx.core.content.FileProvider",
+    "androidx.startup.InitializationProvider",
+)
+
 abstract class VerifyPermissionsTask : DefaultTask() {
     @get:InputFile
     abstract val mergedManifest: RegularFileProperty
 
     @get:Input
     abstract val allowed: SetProperty<String>
+
+    @get:Input
+    abstract val allowedProviders: SetProperty<String>
 
     @get:Input
     abstract val applicationId: Property<String>
@@ -365,6 +376,17 @@ abstract class VerifyPermissionsTask : DefaultTask() {
                 }
             )
         }
+        val providers = Regex("""<provider[^>]*android:name="([^"]+)"""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(xml).map { it.groupValues[1] }.toSortedSet()
+        val expectedProviders = allowedProviders.get().toSortedSet()
+        if (providers != expectedProviders) {
+            throw GradleException(
+                "ContentProviders of ${variantName.get()} do not match the allowlist in app/build.gradle.kts.\n" +
+                    "  unexpected: ${providers - expectedProviders}\n" +
+                    "  missing:    ${expectedProviders - providers}\n" +
+                    "  merged manifest: ${mergedManifest.get().asFile}"
+            )
+        }
         stamp.get().asFile.writeText(found.joinToString("\n", postfix = "\n"))
     }
 }
@@ -377,6 +399,7 @@ androidComponents {
             description = "Fails if ${variant.name} requests a different permission set than its allowlist."
             mergedManifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
             allowed.set(allowedForFlavor)
+            allowedProviders.set(providerAllowlist)
             applicationId.set(variant.applicationId)
             variantName.set(variant.name)
             stamp.set(layout.buildDirectory.file("reports/permissions/${variant.name}.txt"))
