@@ -1,6 +1,6 @@
 # Datenschutzerklärung (Privacy Policy) – AutoKorrektur
 
-**Stand:** September 2026
+**Stand:** Dezember 2026
 
 _Beschreibt die veröffentlichte App (Produkt-Flavor `core`, siehe `docs/PRODUCT_TIERS.md`). Funktionen anderer, nicht veröffentlichter Flavors (Live-AR, Videoclips, High-Res-Kachel-Inpainting, Cloud-Inpainting, Stapelverarbeitung) sind hier absichtlich nicht beschrieben; wird davon etwas veröffentlicht, wird dieser Text zuerst erweitert. Rendering auf autokorrektur.org: `site/build.sh`._
 
@@ -14,6 +14,10 @@ AutoKorrektur folgt dem Grundsatz der **Privacy by Design & Default**:
 - Die Nutzung der App erfordert **keine Registrierung**, **kein Benutzerkonto** und **keine Eingabe persönlicher Daten**.
 - Die App hat **keine Internet-Berechtigung**. Sie kann keine Daten senden oder empfangen – weder deine Fotos noch Nutzungsdaten.
 - Wir setzen **keine Werbe-SDKs**, **keine Tracking-Tools** und **keine Analyse-Dienste** ein.
+
+### Ein abgeschalteter Bestandteil in der App
+
+Um Fahrzeuge zu übermalen, nutzt die App Microsofts ONNX Runtime. Seit Version 1.29 enthält diese Bibliothek für Android eine Komponente, die Nutzungsstatistiken an Microsoft senden kann. Ihr Code steckt deshalb in der App, läuft aber nicht: Die App hat keine Internet-Berechtigung, der Startmechanismus der Komponente wird beim Bauen entfernt, und der Abschalter der Bibliothek ist gesetzt, bevor ihr Code läuft.
 
 ---
 

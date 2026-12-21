@@ -1,6 +1,6 @@
 # Privacy Policy – AutoKorrektur
 
-**Last updated:** September 2026
+**Last updated:** December 2026
 
 _English translation of [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for convenience; the German text is the binding one. Describes the published app (product flavor `core`); features of unpublished flavors are deliberately not covered. Keep both files in sync — `site/build.sh` renders each into the website (`/privacy`, `/privacy-en`)._
 
@@ -14,6 +14,10 @@ AutoKorrektur follows **privacy by design and by default**:
 - Using the app requires **no registration**, **no user account** and **no entry of personal data**.
 - The app has **no internet permission**. It cannot send or receive anything – neither your photos nor usage data.
 - We use **no advertising SDKs**, **no tracking tools** and **no analytics services**.
+
+### A switched-off component inside the app
+
+To paint over vehicles, the app uses Microsoft's ONNX Runtime. Since version 1.29, this library's Android build contains a component that can send usage statistics to Microsoft. Its code is therefore part of the app, but it does not run: the app has no internet permission, the component's start mechanism is removed at build time, and the library's off switch is set before any of its code runs.
 
 ---
 
