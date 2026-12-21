@@ -87,7 +87,9 @@ class InstagramExportBottomSheet : BottomSheetDialogFragment() {
         binding.btnExportInstagram.isEnabled = false
         binding.btnExportInstagram.text = getString(R.string.export_btn_exporting)
 
-        val layoutName = when (binding.chipGroupLayout.checkedChipId) {
+        // Read on the main thread; the export below runs on Dispatchers.IO.
+        val layoutChipId = binding.chipGroupLayout.checkedChipId
+        val layoutName = when (layoutChipId) {
             R.id.chipCarouselPair -> "carousel"
             R.id.chipAnimatedVideo -> "video_sweep"
             else -> "split_card"
@@ -96,7 +98,7 @@ class InstagramExportBottomSheet : BottomSheetDialogFragment() {
         val exportStartNs = System.nanoTime()
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                when (binding.chipGroupLayout.checkedChipId) {
+                when (layoutChipId) {
                     R.id.chipCarouselPair -> {
                         val (slide1, slide2) = InstagramExportUtils.createCarouselPair(before, after, labels, ratio)
                         val uri1 = InstagramExportUtils.saveBitmapForSharing(requireContext(), slide1, "autokorrektur_slide1.jpg")

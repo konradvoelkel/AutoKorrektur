@@ -1,9 +1,6 @@
 [versions]
-# 9.4.x is held back on purpose (2026-10-09): its new instrumented-test runner looks up each device's
-# verdict by raw adb serial while JUnit encodes the ":" of a wireless-debugging serial as "%3A", so a
-# phone on wireless debugging always ends in "There were failing tests" with every test green
-# (TESTING.md 5). USB and emulators are unaffected. Re-test that before moving past 9.3.x.
-agp = "9.3.3"
+# 9.4.x failed every wireless-debugging run with green tests (TESTING.md 5); fixed by 9.5.3.
+agp = "9.5.3"
 kotlin = "2.5.0"
 detekt = "1.23.8"
 coreKtx = "1.20.0"

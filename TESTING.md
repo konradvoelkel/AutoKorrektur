@@ -167,13 +167,10 @@ on the applicationId and force its removal.
 **Never pass `-PscreenshotAbi=x86_64` for a phone.** It is for emulator work; on arm64 it strips
 the libraries the ML path needs.
 
-**AGP 9.4.x reports "There were failing tests" on a wireless-debugging phone with every test green**
-(found 2026-10-09 with 9.4.1; this is why the catalog holds AGP at 9.3.x). Its new instrumented-test
-runner builds the JUnit `UniqueId` from the adb serial, which encodes the `:` of `ip:port` as `%3A`,
-then looks the device's verdict up under the raw serial, finds nothing and counts the device as
-failed. The HTML report, the XML and `am instrument` itself all say passed. USB serials and emulators
-have no colon and are unaffected, and the old UTP runner cannot be switched back on. Before moving
-past 9.3.x: run one test class over wireless debugging and check the exit code, not the report.
+**AGP 9.4.x reported "There were failing tests" on wireless debugging with every test green** (a `:`
+in the adb serial); 9.5.3 does not. To check a later AGP without a phone, run the emulator over TCP,
+which gives it such a serial: `adb connect localhost:5555`, then run one test class with
+`ANDROID_SERIAL=localhost:5555` and check the exit code.
 
 ## 6. Hardware caveat
 

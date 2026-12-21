@@ -50,6 +50,8 @@ import de.konradvoelkel.android.autokorrektur.utils.InstagramExportUtils
 import de.konradvoelkel.android.autokorrektur.utils.MaskOverlayUtils
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import org.opencv.android.Utils
 import java.io.File
 import java.io.FileOutputStream
@@ -665,20 +667,18 @@ class FirstFragment : Fragment() {
         return File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir)
     }
 
-    private fun decodePreviewBitmap(uri: Uri, targetW: Int, targetH: Int): Bitmap {
-        return BitmapMemoryUtils.decodeSampledBitmapFromUri(
-            context = requireContext(),
-            uri = uri,
-            maxDimension = kotlin.math.max(targetW, targetH)
-        )
-    }
-
     private fun displayImage(uri: Uri, label: String) {
         val imageView = ImageView(context).apply {
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 400)
             scaleType = ImageView.ScaleType.FIT_CENTER
-            val preview = decodePreviewBitmap(uri, resources.displayMetrics.widthPixels, 400)
-            setImageBitmap(preview)
+        }
+        val appContext = requireContext().applicationContext
+        val targetWidth = resources.displayMetrics.widthPixels
+        viewLifecycleOwner.lifecycleScope.launch {
+            val preview = withContext(Dispatchers.IO) {
+                BitmapMemoryUtils.decodeSampledBitmapFromUri(appContext, uri, maxDimension = maxOf(targetWidth, 400))
+            }
+            imageView.setImageBitmap(preview)
         }
         val textView = TextView(context).apply {
             text = label

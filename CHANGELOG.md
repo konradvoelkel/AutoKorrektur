@@ -16,7 +16,8 @@ app's own internal numbering.
 ### Changed (2026-12-21)
 - ONNX Runtime 1.28.0 → 1.32.0. The library carries Microsoft's telemetry SDK since 1.29.0; its provider is removed from the manifest and `ORT_DISABLE_TELEMETRY` is set before it can start. The build holds every flavor to a ContentProvider allowlist, and `PrivacyStorageAuditTest` checks what a pipeline run leaves on disk.
 - New icon: a before/after slider edge wiping the car away. In the launcher (with a monochrome layer for themed icons, Android 13+), on the website and in the store graphics.
-- Gradle 9.9.4 and small library updates.
+- Gradle 9.9.4, Android Gradle Plugin 9.5.3, Kotlin 2.5.0 and small library updates.
+- Fixed thread violations the newer lint found: the AR capture saves the photo off the UI thread, preview thumbnails are decoded in the background, and the export sheet no longer reads its chips from a background thread.
 
 ### Added
 - `scripts/publish_release.sh`: every tagged release gets its signed `core` APK and `SHA256SUMS` as a GitHub release, published from the laptop so the keystore stays out of CI; the annotated tag's message is the release note. `scripts/stage_release_apk.sh` vets and names the APK for it and for `site/build.sh`, so autokorrektur.org and GitHub serve identical bytes. `git describe` now matches `v*` tags only, so a future `assets-v2` tag on `main` cannot become the version name.

@@ -25,6 +25,8 @@ import de.konradvoelkel.android.autokorrektur.ui.gallery.VisionGalleryBottomShee
 import de.konradvoelkel.android.autokorrektur.utils.AppLogger
 import de.konradvoelkel.android.autokorrektur.utils.ImageExportManager
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import org.opencv.android.Utils
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -223,17 +225,19 @@ class ArCameraActivity : AppCompatActivity() {
             if (overlayBmp != null && !overlayBmp.isRecycled) {
                 canvas.drawBitmap(overlayBmp, 0f, 0f, null)
             }
-            val savedUri = exportManager.saveImageToGallery(compositeBmp)
-            if (savedUri != null) {
-                try {
-                    binding.ivRecentThumbnail.setImageURI(savedUri)
-                } catch (_: Exception) {}
+            lifecycleScope.launch {
+                val savedUri = withContext(Dispatchers.IO) { exportManager.saveImageToGallery(compositeBmp) }
+                if (savedUri != null) {
+                    try {
+                        binding.ivRecentThumbnail.setImageURI(savedUri)
+                    } catch (_: Exception) {}
 
-                Snackbar.make(binding.root, getString(R.string.ar_msg_captured), Snackbar.LENGTH_LONG)
-                    .setAction("OPEN IN STUDIO") {
-                        openInStudio(savedUri)
-                    }
-                    .show()
+                    Snackbar.make(binding.root, getString(R.string.ar_msg_captured), Snackbar.LENGTH_LONG)
+                        .setAction("OPEN IN STUDIO") {
+                            openInStudio(savedUri)
+                        }
+                        .show()
+                }
             }
         } else {
             Snackbar.make(binding.root, getString(R.string.ar_error_no_frame), Snackbar.LENGTH_SHORT).show()
