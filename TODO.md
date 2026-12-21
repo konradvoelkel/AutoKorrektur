@@ -78,6 +78,15 @@ Konrad decides:
 - **`<meta name="text-scale" content="scale">`.** It works only in Chrome and Edge 146+. The
   stylesheet is ready for it now that body text is in rem.
 
+### CI
+
+- [ ] **CI-01. Restore CodeQL scanning of the Kotlin code.** Only the workflow files are scanned
+      since 2026-12-21: GitHub's default setup dropped `java-kotlin` after its autobuild failed
+      (the models are not in git), and CodeQL supports Kotlin only up to 2.4.x, the app is on 2.5.0.
+      Once [supported](https://github.com/github/codeql/blob/main/docs/codeql/reusables/supported-versions-compilers.rst):
+      an own CodeQL workflow that runs `scripts/fetch_assets.sh` before building, replacing the
+      default setup (a repository setting).
+
 ### Milestone 0: repository move — one item left
 
 - [ ] **REPO-05. Ask GitHub Support to garbage-collect the fork network.** Pre-rewrite objects are
