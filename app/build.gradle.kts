@@ -12,7 +12,10 @@ plugins {
 
 android {
     namespace = "de.konradvoelkel.android.autokorrektur"
-    compileSdk = 37
+    // 37.1, not 37.0: Compose 1.13 requires it. Affects compilation only; targetSdk stays 37.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     val gitCommitCountProvider = providers.exec {
         commandLine("git", "rev-list", "--count", "HEAD")

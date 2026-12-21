@@ -23,11 +23,11 @@ mockk = "1.14.13"
 workRuntime = "2.12.0"
 mockwebserver = "5.5.1"
 exifinterface = "1.4.2"
-camera = "1.6.2"
+camera = "1.7.0"
 testOrchestrator = "1.6.1"
 # Compose. The compiler plugin takes version.ref = "kotlin" on purpose: AGP 9 brings its own
 # built-in Kotlin, and the plugin must match the version the buildscript pins (PLAYBOOK §3.1).
-composeBom = "2026.09.00"
+composeBom = "2026.12.00"
 activityCompose = "1.13.1"
 lifecycleViewmodelCompose = "2.11.1"
 # Declared in the app, not only in the tests: an androidTest-only newer coroutines compiled the test
