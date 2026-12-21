@@ -4,7 +4,7 @@
 # phone on wireless debugging always ends in "There were failing tests" with every test green
 # (TESTING.md 5). USB and emulators are unaffected. Re-test that before moving past 9.3.x.
 agp = "9.3.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 detekt = "1.23.8"
 coreKtx = "1.20.0"
 junit = "4.13.2"
