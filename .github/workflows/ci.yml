@@ -7,6 +7,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# The job only reads the repository; releases are published from the laptop, never from CI.
+permissions:
+  contents: read
+
 # Every action is pinned by commit SHA with its tag in a comment (PLAYBOOK §3.2): a moving major
 # tag let a runner-image change turn a green sibling workflow red with zero repo changes. Bump by
 # resolving the new tag with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>` and reading its
