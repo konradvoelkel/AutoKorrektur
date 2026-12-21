@@ -13,6 +13,9 @@ app's own internal numbering.
 
 ## [2.0.3] - 2026-12-21
 
+### Fixed
+- A 20 MP progressive JPEG no longer decodes to a cyan square on a Pixel 10 Pro (BUG-01, confirmed on the phone; cause not isolated).
+
 ### Changed
 - ONNX Runtime 1.28.0 → 1.32.0. The library carries Microsoft's telemetry SDK since 1.29.0; its provider is removed from the manifest and `ORT_DISABLE_TELEMETRY` is set before it can start. The build holds every flavor to a ContentProvider allowlist, and `PrivacyStorageAuditTest` checks what a pipeline run leaves on disk.
 - Privacy policy and "About & Licenses" name the switched-off telemetry component inside ONNX Runtime.

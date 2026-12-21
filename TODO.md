@@ -32,25 +32,6 @@ stays green through the interop.
       rendered on the owner's phone, by luck. Paparazzi golden screenshots across theme × locale ×
       width, as proposed in `TESTING.md` §7, plus `AccessibilityChecks` on the Espresso suite.
 
-### Bugs found on hardware
-
-- [ ] **BUG-01. A 20 MP progressive JPEG decodes to a solid cyan square and "no vehicles".**
-      Found 2026-10-09 during the 2.0.1 smoke test with `app/src/androidTest/assets/highrescar.jpg`
-      (8160×6144, progressive DCT, GIMP sRGB ICC profile, a white station wagon filling the frame)
-      picked through the photo picker on the Pixel 10 Pro (Android 17): the mask preview shows a
-      uniform cyan square, YOLO finds nothing, no crash, done in 8 s. The published 2.0.0-37 behaves
-      identically after a clean install, so it is not a regression of 2.0.1; `example2.png`
-      (867×1146) processes normally. Suspects, in order: the `ImageDecoder` path with
-      `setTargetSampleSize` on a progressive JPEG with an ICC profile (`UriLoader.kt`,
-      `loadBitmapFromContentProvider`), then `ensureStandardSoftwareArgb8888`'s canvas copy of a
-      bitmap whose colour space is not sRGB. `HighResImageTests` loads the same file by `file://`
-      URI and only asserts "does not crash", so the suite cannot see this.
-      `HighResProgressiveJpegTest` now takes the same file through a FileProvider `content://` URI
-      and asserts both that the decode is not flat and matches the `file://` decode, and that YOLO
-      finds the car. It passes on the emulator (Android 14, 2026-10-31 and 2026-11-17), so the bug
-      does not reproduce there. Next: run that class on the Pixel (Android 17) over wireless
-      debugging; if it fails there, the suspects above apply to that platform version.
-
 ### Milestone 2: Google Play Store release
 
 - [ ] **REL-01. Play Console listing setup.** Paste the prepared German and English metadata from
