@@ -6,7 +6,7 @@
 agp = "9.3.3"
 kotlin = "2.4.21"
 detekt = "1.23.8"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
@@ -22,7 +22,7 @@ onnxruntimeAndroid = "1.28.0"
 opencvVersion = "5.1.0"
 tensorflowLite = "2.17.0"
 okhttp = "5.5.1"
-mockk = "1.14.12"
+mockk = "1.14.13"
 workRuntime = "2.12.0"
 mockwebserver = "5.5.1"
 exifinterface = "1.4.2"
@@ -31,8 +31,8 @@ testOrchestrator = "1.6.1"
 # Compose. The compiler plugin takes version.ref = "kotlin" on purpose: AGP 9 brings its own
 # built-in Kotlin, and the plugin must match the version the buildscript pins (PLAYBOOK §3.1).
 composeBom = "2026.09.00"
-activityCompose = "1.13.0"
-lifecycleViewmodelCompose = "2.11.0"
+activityCompose = "1.13.1"
+lifecycleViewmodelCompose = "2.11.1"
 # Declared in the app, not only in the tests: an androidTest-only newer coroutines compiled the test
 # APK against runBlockingK, which the 1.9.0 the app resolved transitively lacks -- 44 NoSuchMethodErrors
 # on the phone, green everywhere else (2026-10-09; PLAYBOOK 3.2). The catalog says what resolves.
