@@ -13,6 +13,11 @@ app's own internal numbering.
 
 ## [Unreleased] — towards 2.0.0
 
+### Changed (2026-12-21)
+- ONNX Runtime 1.28.0 → 1.32.0. The library carries Microsoft's telemetry SDK since 1.29.0; its provider is removed from the manifest and `ORT_DISABLE_TELEMETRY` is set before it can start. The build holds every flavor to a ContentProvider allowlist, and `PrivacyStorageAuditTest` checks what a pipeline run leaves on disk.
+- Launcher icon: a before/after slider edge wiping the car away, with a monochrome layer for themed icons (Android 13+).
+- Gradle 9.9.4 and small library updates.
+
 ### Added
 - `scripts/publish_release.sh`: every tagged release gets its signed `core` APK and `SHA256SUMS` as a GitHub release, published from the laptop so the keystore stays out of CI; the annotated tag's message is the release note. `scripts/stage_release_apk.sh` vets and names the APK for it and for `site/build.sh`, so autokorrektur.org and GitHub serve identical bytes. `git describe` now matches `v*` tags only, so a future `assets-v2` tag on `main` cannot become the version name.
 - `CLAUDE.md`: orientation for anyone (or any agent) picking the repository up — the invariants that are easy to break (assets are not in git, Gradle tasks need a flavor prefix, `core` has no network permission, the localization contract, derived colours), plus the layout and conventions.
