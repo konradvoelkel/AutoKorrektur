@@ -1,6 +1,8 @@
 package de.konradvoelkel.android.autokorrektur
 
 import android.app.Application
+import android.content.Context
+import android.system.Os
 import de.konradvoelkel.android.autokorrektur.telemetry.Telemetry
 import de.konradvoelkel.android.autokorrektur.utils.AppLogger
 import org.opencv.android.OpenCVLoader
@@ -9,6 +11,13 @@ import org.opencv.android.OpenCVLoader
  * Custom Application class to handle global initialization.
  */
 class AutoKorrekturApplication : Application() {
+
+    /** The earliest point app code runs: before content providers and before any OrtEnvironment. */
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        // ONNX Runtime's documented switch; it has to be in the environment before initialisation.
+        Os.setenv("ORT_DISABLE_TELEMETRY", "1", true)
+    }
 
     override fun onCreate() {
         super.onCreate()

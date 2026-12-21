@@ -15,10 +15,10 @@ material = "1.14.0"
 constraintlayout = "2.2.2"
 navigationFragmentKtx = "2.10.2"
 navigationUiKtx = "2.10.2"
-# Held at 1.28.0 on purpose (owner's decision, 2026-11-15): from 1.29.0 the AAR bundles a telemetry
-# SDK that writes mat-debug-<pid>.log on OrtEnvironment init, and setTelemetry(false) does not stop
-# it (checked up to 1.30.0 on 2026-10-09; PLAYBOOK, onnxruntime checks). Not a bump to take blind.
-onnxruntimeAndroid = "1.28.0"
+# From 1.29.0 the AAR carries Microsoft's telemetry SDK, on by default. It is switched off twice
+# (provider removed in the main manifest, ORT_DISABLE_TELEMETRY set in AutoKorrekturApplication).
+# Before bumping: PrivacyStorageAuditTest alone on a fresh install, and the PLAYBOOK §3.3 checks.
+onnxruntimeAndroid = "1.32.0"
 opencvVersion = "5.1.0"
 tensorflowLite = "2.17.0"
 okhttp = "5.5.1"

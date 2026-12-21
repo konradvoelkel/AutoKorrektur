@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -54,6 +55,17 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AndroidKorrektur" />
+
+        <!-- onnxruntime-android (1.29.0 and later) starts Microsoft's telemetry SDK from a provider of
+             its own, which runs before any code of this app. Removed, so the SDK has nothing to
+             start from; AutoKorrekturApplication sets the documented off switch as well. The build's
+             provider allowlist (app/build.gradle.kts) keeps this line from going missing.
+             MissingClass is ignored: the rule must survive a pin back to a runtime without it. -->
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
+            tools:ignore="MissingClass"
+            tools:node="remove" />
 
         <!-- FileProvider for camera photos -->
         <provider

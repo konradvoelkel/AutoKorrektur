@@ -47,6 +47,11 @@ class PrivacyStorageAuditTest : AndroidInstrumentedBaseTest() {
         assertNoForeignStore(roots)
     }
 
+    @Test
+    fun onnxRuntimeTelemetryIsSwitchedOffInTheAppProcess() {
+        assertEquals("1", android.system.Os.getenv("ORT_DISABLE_TELEMETRY"))
+    }
+
     /** The counter-check: a detector that has never found anything is not known to work. */
     @Test
     fun auditSeesAPlantedDatabaseAndTelemetryLog() {
